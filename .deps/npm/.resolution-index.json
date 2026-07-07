@@ -1,0 +1,18 @@
+{
+  "contracts/Demo.sol": {
+    "__sources__": {
+      "contracts/Demo.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.22;\r\n\r\ncontract Demo{\r\n    int public temp =200;\r\n    \r\n}",
+        "file": "contracts/Demo.sol"
+      }
+    }
+  },
+  "contracts/HealtCareSystem.sol": {
+    "__sources__": {
+      "contracts/HealtCareSystem.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.22;\r\n\r\nstruct Record{\r\n    uint record_id;\r\n    uint age;\r\n    string patient_name;\r\n    string diagnosis;\r\n    string treatment;\r\n    uint timestamp;\r\n}\r\ncontract HealthCareSystem{\r\n    address public owner;\r\n    mapping(uint => Record[]) public allRecords;\r\n    mapping (address => bool) public authorizePerson;\r\n\r\n    constructor(){\r\n        owner = msg.sender; \r\n    }\r\n\r\n    function addPatientRecord(\r\n        uint patient_id,\r\n        uint age,\r\n        string memory patient_name,\r\n        string memory diagnosis,\r\n        string memory treatment\r\n    ) public onlyOwner {\r\n        uint recordId = allRecords[patient_id]. length+1;\r\n        Record memory obj = Record(\r\n            recordId, age , patient_name , diagnosis , treatment , block.timestamp\r\n        );\r\n\r\n        allRecords[patient_id] .push(obj);\r\n    }\r\n\r\n    function fetchAllPatientRecords( uint patient_id)\r\n     public onlyOwner onlyAuthorized view returns(Record[] memory)  {\r\n        return allRecords[patient_id];\r\n    }\r\n\r\n    function authorizeByOwner( address user )\r\n     public onlyOwner {\r\n        authorizePerson[user] = true;\r\n    }\r\n\r\n    function getOwner()public view returns (address ){\r\n        return owner;\r\n    }\r\n\r\n    modifier onlyOwner(){\r\n        require(owner == msg.sender, \"only owner can do this thing\");_;\r\n    }\r\n\r\n    modifier onlyAuthorized(){\r\n        require(authorizePerson [msg.sender], \"you cannot access\");_;\r\n    }\r\n}",
+        "file": "contracts/HealtCareSystem.sol"
+      }
+    }
+  }
+}

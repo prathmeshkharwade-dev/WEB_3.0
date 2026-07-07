@@ -1,0 +1,59 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "temp",
+				"outputs": [
+					{
+						"internalType": "int256",
+						"name": "",
+						"type": "int256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/Demo.sol": "Demo"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/Demo.sol": {
+			"keccak256": "0x6b8f6b598499247a0af7c27a2ed44ab1e45b1e6d04bd42ba3e3a9806a56c6617",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e9d846c94bfd368a9a649c29577cfc1f032495cff7452ad9e8d39143e9b92eb9",
+				"dweb:/ipfs/QmPeWT5XzCrcMJhnF37wc1i9S5UGybw66FAFjrP5EgVEMW"
+			]
+		}
+	},
+	"version": 1
+}
